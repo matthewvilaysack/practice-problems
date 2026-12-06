@@ -47,5 +47,5 @@ def solve():
     explore(0, buttons, PRESSES, seen)
     return sum(seen)
 
-
+# Test comment
 print(solve())
