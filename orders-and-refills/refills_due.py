@@ -1,5 +1,5 @@
 """
-PROBLEM 2: Refills due                    25 minutes, Postgres only
+Refills due                               25 minutes, Postgres only
 
 Tables (see seed.sql for the full definitions):
     inventory(sku, in_stock)

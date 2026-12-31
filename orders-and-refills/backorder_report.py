@@ -1,11 +1,11 @@
 """
-PROBLEM 3: Backorder report               40 minutes, API + Postgres
+Backorder report                          40 minutes, API + Postgres
 
 Combine both skills. Write run(conn), which:
   1. Fetches every order from http://127.0.0.1:8010/clinic-orders
-     (same format and paging as problem 1).
+     (same format and paging as unfillable_orders.py).
   2. Loads stock from the inventory table.
-  3. Finds orders we can't fill, using the same rules as problem 1.
+  3. Finds orders we can't fill, using the same rules as unfillable_orders.py.
   4. Saves each one to backorders(order_id, sku, short_by).
      short_by = quantity ordered minus the stock left at that moment.
   5. Returns {"saved": <count>, "invalid": [<order ids>]}.

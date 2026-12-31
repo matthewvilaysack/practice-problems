@@ -3,7 +3,7 @@ https://neetcode.io/problems/lru-cache
 https://leetcode.com/problems/lru-cache/
 
 get and put must both run in O(1) average time.
-Run with: python3 0146_lru_cache.py
+Run with: python3 lru_cache.py
 """
 
 

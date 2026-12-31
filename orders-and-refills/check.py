@@ -1,4 +1,5 @@
-"""Check your work:  python check.py 1     (or 2, or 3)"""
+"""Check your work:  python check.py unfillable_orders
+(or refills_due, or backorder_report)"""
 
 import datetime
 import importlib.util
@@ -19,7 +20,7 @@ def check(label, got, expected):
         print(f"FAIL  {label}\n      expected {expected}\n      got      {got}")
 
 
-def check1(mod):
+def check_unfillable_orders(mod):
     orders = mod.get_all_orders()
     check(
         "fetches all pages",
@@ -37,7 +38,7 @@ def check1(mod):
     check("handles no orders", mod.find_unfillable([], stock), [])
 
 
-def check2(mod):
+def check_refills_due(mod):
     from db import connect
 
     conn = connect()
@@ -71,7 +72,7 @@ def check2(mod):
         conn.close()
 
 
-def check3(mod):
+def check_backorder_report(mod):
     from db import connect
 
     conn = connect()
@@ -104,20 +105,27 @@ def check3(mod):
         conn.close()
 
 
+CHECKS = {
+    "unfillable_orders": check_unfillable_orders,
+    "refills_due": check_refills_due,
+    "backorder_report": check_backorder_report,
+}
+
+
 def main():
     args = sys.argv[1:]
-    if len(args) != 1 or args[0] not in ("1", "2", "3"):
+    if len(args) != 1 or args[0] not in CHECKS:
         raise SystemExit(__doc__)
-    number = args[0]
-    path = HERE / f"problem{number}.py"
+    problem = args[0]
+    path = HERE / f"{problem}.py"
     sys.path.insert(0, str(HERE))
     try:
-        spec = importlib.util.spec_from_file_location(f"p{number}", path)
+        spec = importlib.util.spec_from_file_location(f"p_{problem}", path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        {"1": check1, "2": check2, "3": check3}[number](mod)
+        CHECKS[problem](mod)
     except AttributeError as error:
-        if "module 'p" not in str(error):
+        if "module 'p_" not in str(error):
             raise
         name = str(error).split("'")[-2]
         raise SystemExit(f"\n{name}() isn't in {path.name} yet.") from error
