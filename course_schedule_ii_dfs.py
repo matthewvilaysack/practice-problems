@@ -20,9 +20,8 @@ class Solution:
             return False
 
         for i in range(numCourses):
-            if state[i] == 0:
-                if has_cycle(i):
-                    return []
+            if state[i] == 0 and has_cycle(i):
+                return []
         return order
 
 

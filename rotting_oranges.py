@@ -1,6 +1,3 @@
-# 994. Rotting Oranges
-# Multi-source BFS from every rotten orange at once; each BFS level is one minute.
-# Time O(m * n). Space O(m * n) for the queue.
 from collections import deque
 
 
@@ -18,7 +15,7 @@ class Solution:
 
         minutes = 0
         while queue and fresh:
-            for _ in range(len(queue)):   # everything rotten at this minute
+            for _ in range(len(queue)):
                 r, c = queue.popleft()
                 for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     nr, nc = r + dr, c + dc
@@ -31,10 +28,6 @@ class Solution:
         return minutes if fresh == 0 else -1
 
 
-print(Solution().orangesRotting([[2, 1, 1],
-                                 [1, 1, 0],
-                                 [0, 1, 1]]))   # 4
-print(Solution().orangesRotting([[2, 1, 1],
-                                 [0, 1, 1],
-                                 [1, 0, 1]]))   # -1, bottom-left orange can never rot
-print(Solution().orangesRotting([[0, 2]]))      # 0, no fresh oranges
+print(Solution().orangesRotting([[2, 1, 1], [1, 1, 0], [0, 1, 1]]))
+print(Solution().orangesRotting([[2, 1, 1], [0, 1, 1], [1, 0, 1]]))
+print(Solution().orangesRotting([[0, 2]]))

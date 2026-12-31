@@ -24,25 +24,19 @@ class LRUCache:
         self.tail.prev = self.head
         self.cache = {}
 
-    # Get a node in the cache and reinsert the block to the front if it already exists.
-    # input: key for the cache block
-    # output:Return the value of the key if the key exists, otherwise return -1.
     def get(self, key: int) -> int:
         if key in self.cache:
             node = self.cache[key]
             self.remove(node)
             self.add(node)
             return node.value
-        #  Cache doesn't have the block
         return -1
 
     def remove(self, node):
-        # remove prev tail
         node.prev.next = node.next
         node.next.prev = node.prev
 
     def add(self, node):
-        # prev head next is now the node
         self.head.next.prev = node
         node.next = self.head.next
         self.head.next = node
@@ -55,13 +49,11 @@ class LRUCache:
             self.remove(node)
             self.add(node)
             return
-        # evict if cache is at capacity
         if len(self.cache) == self.capacity:
             lru = self.tail.prev
             self.remove(lru)
             del self.cache[lru.key]
 
-        # move new node to the front of the LL
         node = Node(key, value)
         self.cache[key] = node
         self.add(node)
@@ -69,19 +61,16 @@ class LRUCache:
 
 
 TESTS = [
-    # (operations, arguments, expected), the same shape LeetCode shows
     (
         ["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"],
         [[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]],
         [None, None, None, 1, None, -1, None, -1, 3, 4],
     ),
-    # updating an existing key refreshes it, so 2 is the one evicted
     (
         ["LRUCache", "put", "put", "put", "put", "get", "get", "get"],
         [[2], [1, 1], [2, 2], [1, 10], [3, 3], [2], [1], [3]],
         [None, None, None, None, None, -1, 10, 3],
     ),
-    # capacity of one
     (
         ["LRUCache", "put", "put", "get", "get"],
         [[1], [1, 1], [2, 2], [1], [2]],

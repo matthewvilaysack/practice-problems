@@ -1,8 +1,5 @@
-from typing import List
-
-
 class Solution:
-    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+    def wordBreak(self, s: str, wordDict: list[str]) -> bool:
         words = set(wordDict)
         dp = [False] * (len(s) + 1)
         dp[0] = True
