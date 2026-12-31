@@ -1,3 +1,5 @@
-# leetcode
+# practice-problems
 
-My solutions to LeetCode problems while practicing for coding interviews, plus AI coding experiments.
+My solutions to coding interview practice problems.
+
+`orders-and-refills/` is a set of API and Postgres problems, with its own README on how to run them.
