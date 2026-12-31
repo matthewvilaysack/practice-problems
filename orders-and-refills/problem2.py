@@ -19,6 +19,7 @@ B) get_refills_due(conn, days)
 
 Do the work in SQL. Pass `days` as a query parameter.
 """
+
 import datetime
 
 from db import connect
@@ -33,8 +34,6 @@ def expect(label, got, expected):
 
 
 def db_today(conn):
-    # The seed dates are relative to the database's CURRENT_DATE, which can
-    # differ from this machine's date because the container runs in UTC.
     with conn.cursor() as cur:
         cur.execute("SELECT CURRENT_DATE")
         return cur.fetchone()[0]
@@ -55,12 +54,6 @@ def get_inventory(conn):
 
 
 def get_refills_due(conn, days):
-#    Return a list of (name, sku, runs_out_on) for supplies that run out
-#    within `days` days from today, or have already run out.
-#    - A shipment runs out on shipped_on + days_supply.
-#    - Only the latest shipment counts for each patient and product.
-#    - Active patients only.
-#    - Soonest first, then by name.
     with conn.cursor() as cur:
         query = """
         WITH latest AS (
@@ -76,7 +69,6 @@ def get_refills_due(conn, days):
           AND latest.runs_out_on <= CURRENT_DATE + %s
         ORDER BY latest.runs_out_on, p.name
         """
-        #  shipment runs out on shipped_on + days_supply.
         cur.execute(query, (days,))
         return cur.fetchall()
 

@@ -1,8 +1,3 @@
-# 206. Reverse Linked List
-# Recurse to the last node, then flip one arrow on the way back up.
-# Time O(n). Space O(n) for the recursion stack.
-
-
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
@@ -35,6 +30,6 @@ def to_list(head):
     return out
 
 
-print(to_list(reverseList(build([1, 2, 3]))))   # [3, 2, 1]
-print(to_list(reverseList(build([1]))))         # [1]
-print(to_list(reverseList(build([]))))          # []
+print(to_list(reverseList(build([1, 2, 3]))))
+print(to_list(reverseList(build([1]))))
+print(to_list(reverseList(build([]))))

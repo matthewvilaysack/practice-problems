@@ -18,8 +18,8 @@ Also:
 
 Split it into small functions. run(conn) should read like a summary.
 """
-import requests
 
+import requests
 from db import connect
 
 ORDERS_URL = "http://127.0.0.1:8010/clinic-orders"
@@ -41,7 +41,6 @@ def get_all_orders():
         resp = requests.get(ORDERS_URL, params={"page": page}, timeout=10)
         resp.raise_for_status()
         data = resp.json()
-        # Get all orders for this page
         orders.extend(data["orders"])
         page = data["next_page"]
     return orders
@@ -67,18 +66,17 @@ def sanitize(orders):
 
 def save_backorders(conn, backorders):
     """Save each (order_id, sku, short_by). Safe to run twice."""
-    with conn:                          # commits at the end
-        with conn.cursor() as cur:
-            for backorder in backorders:
-                cur.execute(
-                    """
-                    INSERT INTO backorders (order_id, sku, short_by)
-                    VALUES (%s, %s, %s)
-                    ON CONFLICT (order_id) DO UPDATE
-                    SET sku = EXCLUDED.sku, short_by = EXCLUDED.short_by
-                    """,
-                    backorder,
-                )
+    with conn, conn.cursor() as cur:
+        for backorder in backorders:
+            cur.execute(
+                """
+                INSERT INTO backorders (order_id, sku, short_by)
+                VALUES (%s, %s, %s)
+                ON CONFLICT (order_id) DO UPDATE
+                SET sku = EXCLUDED.sku, short_by = EXCLUDED.short_by
+                """,
+                backorder,
+            )
 
 
 def find_backorders(orders, inventory):

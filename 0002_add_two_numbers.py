@@ -1,8 +1,3 @@
-# 2. Add Two Numbers
-# Walk both lists together, adding the two digits plus carry. Keep going while a carry is left.
-# Time O(n), where n is the length of the longer list. Space O(n) for the answer list.
-
-
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
@@ -44,6 +39,6 @@ def to_list(head):
     return out
 
 
-print(to_list(addTwoNumbers(build([2, 4, 3]), build([5, 6, 4]))))   # [7, 0, 8]
-print(to_list(addTwoNumbers(build([5]), build([5]))))               # [0, 1], the last carry gets its own node
-print(to_list(addTwoNumbers(build([9, 9, 9]), build([1]))))         # [0, 0, 0, 1], different lengths
+print(to_list(addTwoNumbers(build([2, 4, 3]), build([5, 6, 4]))))
+print(to_list(addTwoNumbers(build([5]), build([5]))))
+print(to_list(addTwoNumbers(build([9, 9, 9]), build([1]))))

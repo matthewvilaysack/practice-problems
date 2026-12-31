@@ -1,8 +1,3 @@
-# 15. 3Sum
-# Sort, fix nums[i], then two pointers to its right. Skip duplicates for i and lo.
-# Time O(n^2). Extra space O(1) besides the output and the sort.
-
-
 class Solution:
     def threeSum(self, nums: list[int]) -> list[list[int]]:
         nums.sort()
@@ -28,6 +23,6 @@ class Solution:
         return res
 
 
-print(Solution().threeSum([-1, 0, 1, 2, -1, -4]))   # [[-1, -1, 2], [-1, 0, 1]]
-print(Solution().threeSum([0, 1, 1]))               # []
-print(Solution().threeSum([0, 0, 0]))               # [[0, 0, 0]]
+print(Solution().threeSum([-1, 0, 1, 2, -1, -4]))
+print(Solution().threeSum([0, 1, 1]))
+print(Solution().threeSum([0, 0, 0]))

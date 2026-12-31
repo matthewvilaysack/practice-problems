@@ -19,7 +19,6 @@ ORDERS_URL = "http://127.0.0.1:8010/orders"
 INVENTORY = {"CATH-14": 100, "FOAM-4": 50, "GLUC-2": 1}
 
 
-# Create an order fill function
 def get_all_orders():
     page = 1
     orders = []
@@ -27,7 +26,6 @@ def get_all_orders():
         resp = requests.get(ORDERS_URL, params={"page": page}, timeout=10)
         resp.raise_for_status()
         data = resp.json()
-        # Get all orders for this page
         orders.extend(data["orders"])
         page = data["next_page"]
     return orders

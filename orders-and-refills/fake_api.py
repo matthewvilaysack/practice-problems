@@ -1,10 +1,13 @@
 """Fake orders API. Leave this running in its own terminal pane."""
+
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
+
 def order(order_id, patient_id, sku, qty):
     return {"id": order_id, "patient_id": patient_id, "sku": sku, "qty": qty}
+
 
 ROUTES = {
     "/orders": [
@@ -13,12 +16,16 @@ ROUTES = {
         [order("A21", 3, "GLUC-2", 2)],
     ],
     "/clinic-orders": [
-        [order("C01", 1, "CATH-14", 90), order("C02", 2, "FOAM-4", 20),
-         order("C03", 5, "CATH-14", 60)],
+        [
+            order("C01", 1, "CATH-14", 90),
+            order("C02", 2, "FOAM-4", 20),
+            order("C03", 5, "CATH-14", 60),
+        ],
         [order("C04", 3, "WALK-1", 1), order("C05", 3, "GLUC-2", None)],
         [order("C06", 3, "GLUC-2", 1), order("C07", 4, "CATH-14", 10)],
     ],
 }
+
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -35,6 +42,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.end_headers()
         self.wfile.write(json.dumps(body).encode())
+
 
 if __name__ == "__main__":
     print("Fake API running at http://127.0.0.1:8010/orders?page=1")

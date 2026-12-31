@@ -1,10 +1,12 @@
 """Create the practice tables and data. Safe to run again at any time."""
+
 import time
 from pathlib import Path
+
 import psycopg2
 from db import connect
 
-for attempt in range(20):
+for _ in range(20):
     try:
         conn = connect()
         break
